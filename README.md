@@ -67,6 +67,8 @@ El repositorio incluye `.claude-plugin/marketplace.json` y la carpeta `skills/`,
 
 La instalación con `install.mjs` es la vía que no depende de que el repositorio esté publicado.
 
+Guía específica para DeepSeek Harness: [docs/guia-dsh.md](docs/guia-dsh.md).
+
 ## Pruébalo en dos minutos
 
 ```bash
