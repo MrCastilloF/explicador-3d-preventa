@@ -1,0 +1,12 @@
+_tmp/
+_repos/
+_spike/
+_verificacion/
+_capturas/
+_video/
+demo-*/
+node_modules/
+*.mp4
+*.log
+.DS_Store
+Thumbs.db

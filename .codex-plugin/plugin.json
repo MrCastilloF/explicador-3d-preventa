@@ -1,0 +1,28 @@
+{
+  "name": "explicador-3d-preventa",
+  "version": "1.0.0",
+  "description": "Explainers 3D interactivos de arquitectura de redes y ciberseguridad para preventa: despiece por etapas, paneles en español, verificación y captura de frames.",
+  "author": {
+    "name": "MrCastilloF",
+    "url": "https://github.com/MrCastilloF"
+  },
+  "homepage": "https://github.com/MrCastilloF/explicador-3d-preventa",
+  "repository": "https://github.com/MrCastilloF/explicador-3d-preventa",
+  "license": "MIT",
+  "keywords": ["skills", "threejs", "3d", "explainer", "preventa", "redes", "ciberseguridad"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Explicador 3D de preventa",
+    "shortDescription": "Demos 3D de redes y ciberseguridad con despiece, etapas y paneles en español.",
+    "longDescription": "Genera un sitio de una sola escena con Three.js: topología, enlaces con tráfico, vista explosionada del equipo protagonista, etapas narradas visualmente, inspector de equipos y comprobación automática en navegador real.",
+    "developerName": "MrCastilloF",
+    "category": "Design",
+    "capabilities": [],
+    "websiteURL": "https://github.com/MrCastilloF/explicador-3d-preventa",
+    "defaultPrompt": [
+      "Crea un explainer 3D de un flujo FortiGate con cinco etapas y vista explosionada.",
+      "Convierte esta arquitectura SD-WAN en una demo de preventa en 3D.",
+      "Verifica el explainer y prepáralo para grabar en pantalla."
+    ]
+  }
+}

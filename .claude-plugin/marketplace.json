@@ -1,0 +1,35 @@
+{
+  "name": "explicador-3d-preventa",
+  "description": "Explainers 3D interactivos de arquitectura de redes y ciberseguridad para preventa: despiece por etapas, paneles en español, verificación y captura de frames.",
+  "owner": {
+    "name": "MrCastilloF",
+    "url": "https://github.com/MrCastilloF"
+  },
+  "plugins": [
+    {
+      "name": "explicador-3d-preventa",
+      "description": "Convierte un tema de redes o ciberseguridad en una demo 3D con Three.js, vista explosionada, etapas, inspector, site-check y frame-capture.",
+      "version": "1.0.0",
+      "source": "./",
+      "author": {
+        "name": "MrCastilloF",
+        "url": "https://github.com/MrCastilloF"
+      },
+      "homepage": "https://github.com/MrCastilloF/explicador-3d-preventa",
+      "repository": "https://github.com/MrCastilloF/explicador-3d-preventa",
+      "license": "MIT",
+      "keywords": [
+        "skills",
+        "threejs",
+        "3d",
+        "explainer",
+        "preventa",
+        "redes",
+        "ciberseguridad",
+        "fortigate",
+        "sd-wan",
+        "exploded-view"
+      ]
+    }
+  ]
+}

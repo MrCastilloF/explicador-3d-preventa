@@ -1,0 +1,13 @@
+{
+  "name": "explicador-3d-preventa",
+  "version": "1.0.0",
+  "description": "Explainers 3D interactivos de arquitectura de redes y ciberseguridad para preventa.",
+  "author": {
+    "name": "MrCastilloF",
+    "url": "https://github.com/MrCastilloF"
+  },
+  "homepage": "https://github.com/MrCastilloF/explicador-3d-preventa",
+  "repository": "https://github.com/MrCastilloF/explicador-3d-preventa",
+  "license": "MIT",
+  "keywords": ["skills", "threejs", "3d", "explainer", "preventa", "redes", "ciberseguridad"]
+}

@@ -1,0 +1,639 @@
+{
+  "meta": {
+    "titulo": "Flujo FortiGate",
+    "categoria": "Seguridad perimetral",
+    "subtitulo": "Cómo decide un firewall qué entra, en qué orden inspecciona y dónde deja registro. Un recorrido en cinco etapas por el camino real de una conexión.",
+    "rotuloVista": "Vista de conjunto",
+    "aviso": "Estudio ilustrativo · sin logos de fabricante",
+    "etiqueta": "Preventa · seguridad de red"
+  },
+  "suelo": {
+    "color": "#f6f1e6",
+    "margen": 0.8
+  },
+  "camara": {
+    "fov": 38,
+    "theta": 0.42,
+    "phi": 0.64
+  },
+  "zonas": [
+    {
+      "id": "wan",
+      "nombre": "WAN",
+      "x0": -7.2,
+      "z0": -2.2,
+      "x1": -2.9,
+      "z1": 2.2,
+      "color": "#37627f",
+      "opacidad": 0.07
+    },
+    {
+      "id": "perimetro",
+      "nombre": "Perímetro",
+      "x0": -2.1,
+      "z0": -2.2,
+      "x1": 1.9,
+      "z1": 2.2,
+      "color": "#df6335",
+      "opacidad": 0.07
+    },
+    {
+      "id": "lan",
+      "nombre": "LAN",
+      "x0": 2.1,
+      "z0": -2,
+      "x1": 6.6,
+      "z1": 3.4,
+      "color": "#0f5c4f",
+      "opacidad": 0.07
+    },
+    {
+      "id": "dmz",
+      "nombre": "DMZ",
+      "x0": 1.2,
+      "z0": -4.2,
+      "x1": 3.4,
+      "z1": -2.4,
+      "color": "#d99a3d",
+      "opacidad": 0.072
+    },
+    {
+      "id": "gestion",
+      "nombre": "Gestión",
+      "x0": -3.2,
+      "z0": -4.2,
+      "x1": -0.6,
+      "z1": -2.4,
+      "color": "#6b5b8e",
+      "opacidad": 0.07
+    }
+  ],
+  "dispositivos": [
+    {
+      "id": "internet",
+      "tipo": "internet",
+      "nombre": "Internet",
+      "etiqueta": "Internet",
+      "x": -6,
+      "z": 0.2,
+      "rol": "Origen y destino del tráfico público. Aquí empieza la conexión que el cliente quiere proteger.",
+      "color": "#37627f",
+      "ficha": {
+        "Rol": "Red pública",
+        "Ejemplo": "203.0.113.10",
+        "Ruta": "0.0.0.0/0"
+      }
+    },
+    {
+      "id": "router",
+      "tipo": "router",
+      "nombre": "Router de borde",
+      "etiqueta": false,
+      "x": -4,
+      "z": 0.2,
+      "rol": "Entrega el tráfico al firewall por el enlace WAN contratado.",
+      "color": "#41504a",
+      "ficha": {
+        "Función": "Borde WAN",
+        "Interfaz": "10.0.0.1/30",
+        "Protocolo": "BGP"
+      }
+    },
+    {
+      "id": "fw",
+      "tipo": "firewall",
+      "nombre": "FortiGate",
+      "etiqueta": "FortiGate",
+      "x": 0,
+      "z": 0,
+      "despiece": true,
+      "rol": "Inspecciona, decide y registra. Es el equipo que se abre en la etapa 02.",
+      "color": "#0f5c4f",
+      "ficha": {
+        "Plataforma": "FortiGate (ilustrativo)",
+        "Interfaces": "8×GE · 2×SFP+",
+        "Modo": "NAT + IPS",
+        "Alta disponibilidad": "Activo-pasivo"
+      }
+    },
+    {
+      "id": "switch",
+      "tipo": "switch",
+      "nombre": "Switch core",
+      "etiqueta": "Switch core",
+      "x": 3.2,
+      "z": 0.2,
+      "rol": "Reparte el tráfico ya filtrado entre los servidores y los puestos internos.",
+      "color": "#3c4a45",
+      "ficha": {
+        "Capa": "L2/L3",
+        "Puertos": "24×1G · 2×10G",
+        "VLAN": "10, 20, 30"
+      }
+    },
+    {
+      "id": "web",
+      "tipo": "servidor",
+      "nombre": "Servidor web",
+      "etiqueta": "Servidor web",
+      "x": 5.6,
+      "z": -1.1,
+      "rol": "Aplicación interna que solo debería recibir tráfico inspeccionado.",
+      "color": "#3a4742",
+      "ficha": {
+        "Rol": "Aplicación",
+        "IP": "192.0.2.20",
+        "Zona": "LAN"
+      }
+    },
+    {
+      "id": "db",
+      "tipo": "base_datos",
+      "nombre": "Base de datos",
+      "etiqueta": false,
+      "x": 5.6,
+      "z": 1.2,
+      "rol": "Datos de la aplicación. No se expone a Internet.",
+      "color": "#3f5a6b",
+      "ficha": {
+        "Rol": "Datos",
+        "IP": "192.0.2.30",
+        "Zona": "LAN"
+      }
+    },
+    {
+      "id": "dmz",
+      "tipo": "servidor_web",
+      "nombre": "Servicio DMZ",
+      "etiqueta": "Servicio DMZ",
+      "x": 2.2,
+      "z": -3.1,
+      "rol": "Servicio expuesto a Internet, aislado de la LAN por diseño.",
+      "color": "#8a6a3c",
+      "ficha": {
+        "Rol": "Servicio expuesto",
+        "IP": "198.51.100.20",
+        "Zona": "DMZ"
+      }
+    },
+    {
+      "id": "usuario",
+      "tipo": "usuario",
+      "nombre": "Puesto interno",
+      "etiqueta": false,
+      "x": 4,
+      "z": 2,
+      "rol": "Usuario de la LAN que consume la aplicación.",
+      "ficha": {
+        "Rol": "Usuario interno",
+        "IP": "192.0.2.101",
+        "Zona": "LAN"
+      },
+      "rot": -0.4
+    },
+    {
+      "id": "analizador",
+      "tipo": "analizador",
+      "nombre": "Analizador",
+      "etiqueta": "Analizador",
+      "x": -2,
+      "z": -3,
+      "rol": "Recibe los registros para auditoría y correlación de eventos.",
+      "color": "#4a4157",
+      "ficha": {
+        "Rol": "Registro y correlación",
+        "IP": "192.0.2.50",
+        "Zona": "Gestión"
+      }
+    }
+  ],
+  "enlaces": [
+    {
+      "id": "wan-internet",
+      "de": "internet",
+      "a": "router",
+      "color": "#37627f",
+      "grosor": 0.024,
+      "particulas": 5
+    },
+    {
+      "id": "wan-firewall",
+      "de": "router",
+      "a": "fw",
+      "color": "#df6335",
+      "grosor": 0.026,
+      "particulas": 5
+    },
+    {
+      "id": "lan-switch",
+      "de": "fw",
+      "a": "switch",
+      "color": "#0f5c4f",
+      "grosor": 0.024,
+      "particulas": 5
+    },
+    {
+      "id": "lan-web",
+      "de": "switch",
+      "a": "web",
+      "color": "#2f7f6d",
+      "grosor": 0.018
+    },
+    {
+      "id": "lan-db",
+      "de": "switch",
+      "a": "db",
+      "color": "#2f7f6d",
+      "grosor": 0.018
+    },
+    {
+      "id": "lan-user",
+      "de": "switch",
+      "a": "usuario",
+      "color": "#2f7f6d",
+      "grosor": 0.016
+    },
+    {
+      "id": "dmz-web",
+      "de": "fw",
+      "a": "dmz",
+      "color": "#d99a3d",
+      "grosor": 0.022,
+      "particulas": 4
+    },
+    {
+      "id": "logs",
+      "de": "fw",
+      "a": "analizador",
+      "color": "#6b5b8e",
+      "grosor": 0.016,
+      "particulas": 3
+    }
+  ],
+  "etiquetas": [
+    {
+      "id": "np7",
+      "texto": "ASIC NP7",
+      "dispositivo": "fw",
+      "ancla": "np7",
+      "punto": [
+        0,
+        0.34,
+        0.08
+      ],
+      "etapas": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "cpu",
+      "texto": "CPU de control",
+      "dispositivo": "fw",
+      "ancla": "cpu",
+      "punto": [
+        0,
+        0.28,
+        0.1
+      ],
+      "etapas": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "psu",
+      "texto": "Fuente redundante",
+      "dispositivo": "fw",
+      "ancla": "psu",
+      "punto": [
+        0,
+        0.3,
+        0
+      ],
+      "etapas": [
+        1
+      ]
+    }
+  ],
+  "etapas": [
+    {
+      "id": "perimetro",
+      "icono": "entrada",
+      "titulo": "Llegada al perímetro",
+      "caption": "El paquete entra por la WAN y se asigna a una sesión antes de tocar la política.",
+      "flujos": [
+        "wan-internet",
+        "wan-firewall"
+      ],
+      "despiece": 0,
+      "xray": false,
+      "duracion": 9,
+      "inspector": {
+        "titulo": "Una conexión, una sesión",
+        "texto": "Todo empieza con una conexión TCP. El firewall identifica la 5-tupla, crea una entrada en su tabla de sesiones y decide si merece ser evaluada.",
+        "puntos": [
+          "La interfaz WAN recibe el tráfico y descarta lo malformado.",
+          "La sesión se crea una vez; los paquetes siguientes viajan por el camino rápido.",
+          "Sin sesión válida no hay inspección profunda."
+        ],
+        "senal": [
+          0.18,
+          0.28,
+          0.26,
+          0.42,
+          0.4,
+          0.55,
+          0.6,
+          0.72
+        ],
+        "senalEtiqueta": "Sesiones nuevas / s",
+        "senalCifra": "12.400"
+      },
+      "metricas": {
+        "principal": {
+          "valor": "1,2",
+          "unidad": "M sesiones",
+          "etiqueta": "Sesiones concurrentes en el perímetro"
+        },
+        "detalle": [
+          {
+            "etiqueta": "Throughput",
+            "valor": "42 Gbps"
+          },
+          {
+            "etiqueta": "Latencia añadida",
+            "valor": "0,28 ms"
+          },
+          {
+            "etiqueta": "Políticas",
+            "valor": "34"
+          }
+        ]
+      },
+      "rotuloVista": "Vista de conjunto"
+    },
+    {
+      "id": "dentro",
+      "icono": "despiece",
+      "titulo": "Dentro del equipo",
+      "caption": "La tapa se separa: puertos, NP7, CPU y fuente explican por qué el equipo no se satura.",
+      "enfoque": [
+        "fw"
+      ],
+      "flujos": [
+        "wan-firewall"
+      ],
+      "despiece": 1,
+      "xray": false,
+      "bus": false,
+      "duracion": 10,
+      "camara": {
+        "theta": 0.72,
+        "phi": 0.92
+      },
+      "inspector": {
+        "titulo": "El despiece del equipo",
+        "texto": "El tráfico que ya tiene sesión se acelera en el ASIC NP7; la CPU se reserva para lo que exige decisión. La carcasa se abre para verlo por dentro.",
+        "puntos": [
+          "Los puertos SFP+ concentran los enlaces de 10 G.",
+          "El NP7 aplica reenvío y política en hardware.",
+          "La fuente redundante evita un punto único de fallo."
+        ],
+        "senal": [
+          0.35,
+          0.44,
+          0.4,
+          0.55,
+          0.52,
+          0.6,
+          0.66,
+          0.7
+        ],
+        "senalEtiqueta": "Carga del ASIC",
+        "senalCifra": "64 %"
+      },
+      "metricas": {
+        "principal": {
+          "valor": "42",
+          "unidad": "Gbps",
+          "etiqueta": "Throughput con offload en NP7"
+        },
+        "detalle": [
+          {
+            "etiqueta": "Sesiones",
+            "valor": "1,2 M"
+          },
+          {
+            "etiqueta": "Latencia",
+            "valor": "0,28 ms"
+          },
+          {
+            "etiqueta": "Consumo CPU",
+            "valor": "38 %"
+          }
+        ]
+      },
+      "rotuloVista": "Despiece del equipo"
+    },
+    {
+      "id": "politica",
+      "icono": "politica",
+      "titulo": "Política y sesión",
+      "caption": "La política se evalúa de arriba abajo y la primera coincidencia gana.",
+      "enfoque": [
+        "fw"
+      ],
+      "flujos": [
+        "wan-firewall",
+        "lan-switch"
+      ],
+      "despiece": 0.82,
+      "xray": false,
+      "bus": true,
+      "duracion": 9,
+      "camara": {
+        "theta": 0.6,
+        "phi": 0.95
+      },
+      "inspector": {
+        "titulo": "La decisión ocurre una vez",
+        "texto": "Cada política declara origen, destino, servicio y acción. El firewall aplica la primera que coincide, traduce direcciones si hace falta y guarda la decisión en la sesión.",
+        "puntos": [
+          "El orden importa: una regla amplia arriba tapa las siguientes.",
+          "La sesión recuerda la acción y evita reevaluar cada paquete.",
+          "NAT y enrutamiento se resuelven en el mismo paso."
+        ],
+        "senal": [
+          0.5,
+          0.62,
+          0.58,
+          0.7,
+          0.64,
+          0.74,
+          0.7,
+          0.8
+        ],
+        "senalEtiqueta": "Aciertos de política",
+        "senalCifra": "12 / 34"
+      },
+      "metricas": {
+        "principal": {
+          "valor": "34",
+          "unidad": "políticas",
+          "etiqueta": "Políticas evaluadas por sesión nueva"
+        },
+        "detalle": [
+          {
+            "etiqueta": "Coincidencias",
+            "valor": "12"
+          },
+          {
+            "etiqueta": "NAT",
+            "valor": "1:1"
+          },
+          {
+            "etiqueta": "Registro",
+            "valor": "100 %"
+          }
+        ]
+      },
+      "rotuloVista": "Interior del firewall"
+    },
+    {
+      "id": "inspeccion",
+      "icono": "inspeccion",
+      "titulo": "Inspección de seguridad",
+      "caption": "IPS, antivirus y filtrado web en una sola pasada: el tráfico limpio sigue, el resto se bloquea.",
+      "enfoque": [
+        "fw",
+        "dmz"
+      ],
+      "flujos": [
+        "dmz-web"
+      ],
+      "despiece": 0.5,
+      "xray": false,
+      "bus": true,
+      "duracion": 10,
+      "camara": {
+        "theta": 0.55,
+        "phi": 0.98
+      },
+      "inspector": {
+        "titulo": "Una pasada, varios controles",
+        "texto": "El tráfico permitido no va directo al destino: pasa por los motores de inspección. Si un motor marca el flujo, la sesión se corta y queda el registro.",
+        "puntos": [
+          "IPS busca firmas y anomalías en el flujo.",
+          "El antivirus analiza objetos y descargas.",
+          "El filtrado web decide por categoría y reputación."
+        ],
+        "senal": [
+          0.66,
+          0.58,
+          0.72,
+          0.62,
+          0.78,
+          0.68,
+          0.82,
+          0.76
+        ],
+        "senalEtiqueta": "Flujos inspeccionados",
+        "senalCifra": "9.860"
+      },
+      "metricas": {
+        "principal": {
+          "valor": "3",
+          "unidad": "motores",
+          "etiqueta": "Controles de seguridad en la misma sesión"
+        },
+        "detalle": [
+          {
+            "etiqueta": "Firmas IPS",
+            "valor": "18.400"
+          },
+          {
+            "etiqueta": "Antivirus",
+            "valor": "1:1"
+          },
+          {
+            "etiqueta": "SSL",
+            "valor": "100 %"
+          }
+        ]
+      },
+      "rotuloVista": "DMZ y LAN"
+    },
+    {
+      "id": "salida",
+      "icono": "registro",
+      "titulo": "Salida y registro",
+      "caption": "El paquete sale hacia la LAN y cada decisión queda registrada para auditar.",
+      "enfoque": [
+        "fw",
+        "switch",
+        "web",
+        "db",
+        "analizador"
+      ],
+      "flujos": [
+        "lan-switch",
+        "lan-web",
+        "lan-db",
+        "logs"
+      ],
+      "despiece": 0,
+      "xray": false,
+      "bus": false,
+      "duracion": 9,
+      "camara": {
+        "theta": 0.4,
+        "phi": 1.02
+      },
+      "inspector": {
+        "titulo": "La evidencia también viaja",
+        "texto": "El tráfico limpio llega al servidor y el registro de la sesión sale hacia el analizador. Sin ese registro no hay auditoría, ni correlación, ni explicación ante el cliente.",
+        "puntos": [
+          "El switch etiqueta la VLAN y entrega al servidor correcto.",
+          "El analizador conserva el registro de la sesión.",
+          "La auditoría demuestra qué se permitió y qué se bloqueó."
+        ],
+        "senal": [
+          0.74,
+          0.7,
+          0.78,
+          0.72,
+          0.8,
+          0.76,
+          0.84,
+          0.8
+        ],
+        "senalEtiqueta": "Registros por sesión",
+        "senalCifra": "1:1"
+      },
+      "metricas": {
+        "principal": {
+          "valor": "1:1",
+          "unidad": "registros",
+          "etiqueta": "Sesiones con registro completo"
+        },
+        "detalle": [
+          {
+            "etiqueta": "Retención",
+            "valor": "180 días"
+          },
+          {
+            "etiqueta": "Alertas",
+            "valor": "6"
+          },
+          {
+            "etiqueta": "MTTR",
+            "valor": "12 min"
+          }
+        ]
+      },
+      "rotuloVista": "Salida y registro"
+    }
+  ],
+  "escalaEquipos": 1.15
+}

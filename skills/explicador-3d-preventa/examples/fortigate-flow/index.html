@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Explainer 3D · arquitectura de redes</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f5c4f'/%3E%3Cpath d='M9 22V10h6.2c3 0 5 1.5 5 4s-2 4-5 4H12v4z' fill='%23f2efe7'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./styles.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three.module.js"
+  }
+}
+</script>
+</head>
+<body>
+<div class="aplicacion" id="aplicacion">
+
+  <header class="cabecera">
+    <div class="marca">
+      <span class="marca-icono" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3 4.5 6v6c0 4.4 3.2 8 7.5 9 4.3-1 7.5-4.6 7.5-9V6z"/>
+          <path d="M9 12.4l2.1 2.1L15.4 10"/>
+        </svg>
+      </span>
+      <span class="marca-texto"><b>NEXO</b><span>Arquitectura de redes</span></span>
+    </div>
+
+    <div class="cabecera-acciones">
+      <button class="boton fantasma" type="button" data-control="reiniciar" title="Volver a la vista de conjunto (R)">
+        <svg class="icono" aria-hidden="true"><use href="#i-reiniciar"></use></svg>
+        <span>Restablecer vista</span>
+      </button>
+      <button class="boton primario" type="button" data-control="reproducir" aria-pressed="false" title="Reproducir o pausar el recorrido (espacio)">
+        <svg class="icono" aria-hidden="true"><use href="#i-reproducir"></use></svg>
+        <span data-texto="reproducir">Iniciar recorrido</span>
+      </button>
+    </div>
+  </header>
+
+  <section class="titular" aria-labelledby="titulo">
+    <p class="categoria" id="categoria"><span class="categoria-linea" aria-hidden="true"></span>Arquitectura de seguridad</p>
+    <h1 id="titulo">Explainer de red<span class="punto">.</span></h1>
+    <p class="subtitulo" id="subtitulo">Una arquitectura explicada en tres dimensiones, etapa por etapa.</p>
+  </section>
+
+  <main class="tablero" aria-label="Explainer interactivo">
+
+    <aside class="columna-izquierda" aria-label="Controles del recorrido">
+      <section class="tarjeta controles">
+        <div class="tarjeta-cabeza">
+          <h2><svg class="icono" aria-hidden="true"><use href="#i-controles"></use></svg>Controles del recorrido</h2>
+          <span class="pista" id="pista-controles">Ajusta la vista</span>
+        </div>
+
+        <div class="grupo-control">
+          <div class="fila-control">
+            <label for="despiece">Vista explosionada</label>
+            <output id="despiece-valor" for="despiece">0 %</output>
+          </div>
+          <input id="despiece" data-control="despiece" type="range" min="0" max="100" step="1" value="0" aria-describedby="despiece-ayuda">
+          <p class="ayuda" id="despiece-ayuda">Separa la carcasa y los módulos del equipo principal.</p>
+        </div>
+
+        <div class="grupo-control interruptores">
+          <button class="interruptor" type="button" role="switch" aria-checked="false" data-control="xray">
+            <span class="interruptor-pista" aria-hidden="true"><span class="interruptor-bola"></span></span>
+            <span class="interruptor-texto"><b>Ver por dentro</b><small>Carcasa translúcida</small></span>
+          </button>
+          <button class="interruptor" type="button" role="switch" aria-checked="true" data-control="etiquetas">
+            <span class="interruptor-pista" aria-hidden="true"><span class="interruptor-bola"></span></span>
+            <span class="interruptor-texto"><b>Etiquetas</b><small>Nombres sobre la escena</small></span>
+          </button>
+          <button class="interruptor" type="button" role="switch" aria-checked="true" data-control="flujos">
+            <span class="interruptor-pista" aria-hidden="true"><span class="interruptor-bola"></span></span>
+            <span class="interruptor-texto"><b>Flujos de tráfico</b><small>Paquetes en movimiento</small></span>
+          </button>
+        </div>
+
+        <div class="grupo-control velocidad">
+          <span class="fila-control"><span>Velocidad del recorrido</span></span>
+          <div class="segmentado" role="group" aria-label="Velocidad del recorrido">
+            <button type="button" data-velocidad="0.5" aria-pressed="false">0,5×</button>
+            <button type="button" data-velocidad="1" aria-pressed="true">1×</button>
+            <button type="button" data-velocidad="1.5" aria-pressed="false">1,5×</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="tarjeta operacion" aria-labelledby="titulo-operacion">
+        <div class="tarjeta-cabeza">
+          <h2 id="titulo-operacion"><svg class="icono" aria-hidden="true"><use href="#i-pulso"></use></svg>Punto de operación</h2>
+          <span class="senal" aria-hidden="true"><span></span></span>
+        </div>
+        <p class="operacion-valor"><b id="metrica-principal">—</b><span id="metrica-unidad"></span></p>
+        <p class="operacion-etiqueta" id="metrica-etiqueta">Métrica de la etapa</p>
+        <dl class="operacion-detalle" id="metrica-detalle"></dl>
+      </section>
+    </aside>
+
+    <section class="escena" id="escena" aria-label="Escena 3D interactiva">
+      <div class="escena-cabeza">
+        <span class="rotulo"><i aria-hidden="true"></i>Vista de conjunto</span>
+        <div class="escena-herramientas">
+          <span class="chip" id="chip-camara">Órbita libre</span>
+          <button class="icono-boton" type="button" data-control="reiniciar" aria-label="Restablecer cámara" title="Restablecer cámara (R)">
+            <svg class="icono" aria-hidden="true"><use href="#i-reiniciar"></use></svg>
+          </button>
+        </div>
+      </div>
+
+      <canvas id="lienzo" role="img" aria-label="Escena 3D de la arquitectura. Arrastra para orbitar, usa la rueda para acercar y haz clic en un equipo para inspeccionarlo."></canvas>
+      <div class="cargador" id="cargador" aria-hidden="true">
+        <span class="cargador-icono">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3 4.5 6v6c0 4.4 3.2 8 7.5 9 4.3-1 7.5-4.6 7.5-9V6z"/>
+          </svg>
+        </span>
+        <p>Preparando la escena</p>
+        <span class="cargador-barra"><i></i></span>
+      </div>
+      <div class="etiquetas" id="etiquetas" aria-hidden="true"></div>
+
+      <p class="pista-escena" id="pista-escena">
+        <svg class="icono" aria-hidden="true"><use href="#i-arrastrar"></use></svg>
+        Arrastra para orbitar · rueda para acercar · clic en un equipo para inspeccionar
+      </p>
+
+      <div class="escena-pie">
+        <span class="pie-indicador" aria-hidden="true"></span>
+        <p id="caption">Cargando escena…</p>
+        <span class="pie-etapa" id="pie-etapa">01 / 01</span>
+        <button class="icono-boton pie-play" type="button" data-control="reproducir" aria-label="Reproducir recorrido">
+          <svg class="icono" aria-hidden="true"><use href="#i-reproducir"></use></svg>
+        </button>
+        <div class="pie-progreso" aria-hidden="true"><span id="pie-barra"></span></div>
+      </div>
+    </section>
+
+    <aside class="columna-derecha">
+      <section class="tarjeta inspector" id="inspector" aria-live="polite" aria-label="Inspector de etapa">
+        <div class="tarjeta-cabeza">
+          <h2><svg class="icono" aria-hidden="true"><use href="#i-inspector"></use></svg>Inspector de etapa</h2>
+          <span class="contador" id="inspector-contador">01 / 01</span>
+        </div>
+
+        <div class="inspector-cuerpo" id="inspector-cuerpo">
+          <div class="grafico">
+            <span class="grafico-etiqueta" id="grafico-etiqueta">Actividad</span>
+            <span class="grafico-cifra" id="grafico-cifra">—</span>
+            <svg viewBox="0 0 240 46" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="degradado-senal" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="var(--acento)" stop-opacity=".28"/>
+                  <stop offset="1" stop-color="var(--acento)" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <path id="grafico-area" d="" fill="url(#degradado-senal)"></path>
+              <path id="grafico-linea" d="" fill="none" stroke="var(--acento)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </div>
+          <h3 id="inspector-titulo">—</h3>
+          <p id="inspector-texto">—</p>
+          <ul class="puntos" id="inspector-puntos"></ul>
+        </div>
+
+        <div class="separador" role="presentation"></div>
+
+        <div class="seleccion" id="seleccion" hidden>
+          <div class="seleccion-cabeza">
+            <span class="insignia" id="seleccion-tipo">Equipo</span>
+            <button class="enlace" type="button" data-control="volver-etapa">Volver a la etapa</button>
+          </div>
+          <h3 id="seleccion-nombre">—</h3>
+          <p id="seleccion-rol">—</p>
+          <dl class="datos" id="seleccion-datos"></dl>
+        </div>
+
+        <div class="sin-seleccion" id="sin-seleccion">
+          <svg class="icono" aria-hidden="true"><use href="#i-cursor"></use></svg>
+          <p>Haz clic en cualquier equipo de la escena para ver su ficha técnica.</p>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <section class="etapas" aria-labelledby="titulo-etapas">
+    <div class="etapas-cabeza">
+      <h2 id="titulo-etapas">Etapas del flujo</h2>
+      <div class="etapas-nav">
+        <button class="icono-boton" type="button" data-control="anterior" aria-label="Etapa anterior">
+          <svg class="icono" aria-hidden="true"><use href="#i-izquierda"></use></svg>
+        </button>
+        <button class="icono-boton" type="button" data-control="siguiente" aria-label="Etapa siguiente">
+          <svg class="icono" aria-hidden="true"><use href="#i-derecha"></use></svg>
+        </button>
+      </div>
+    </div>
+    <ol class="lista-etapas" id="lista-etapas"></ol>
+  </section>
+
+  <footer class="pie">
+    <span><i aria-hidden="true"></i>Escenario de preventa</span>
+    <span id="pie-aviso">Estudio ilustrativo · sin logos de fabricante</span>
+    <span>Preparado para grabación · 60 fps</span>
+  </footer>
+</div>
+
+<svg class="simbolos" aria-hidden="true" focusable="false">
+  <symbol id="i-reproducir" viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-pausa" viewBox="0 0 24 24"><path d="M8 5h3v14H8zM13 5h3v14h-3z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-reiniciar" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1.6 6.4"/><path d="M4 5v5h5"/></symbol>
+  <symbol id="i-controles" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol>
+  <symbol id="i-pulso" viewBox="0 0 24 24"><path d="M3 12h4l2-6 3 12 2.5-7 1.5 1h5"/></symbol>
+  <symbol id="i-inspector" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="M8 9h8M8 12.5h5M8 16h7"/></symbol>
+  <symbol id="i-cursor" viewBox="0 0 24 24"><path d="M6 4l12 7-6 1.5L9 19z"/></symbol>
+  <symbol id="i-izquierda" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-derecha" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-arrastrar" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/><path d="M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/></symbol>
+  <symbol id="i-etapa" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></symbol>
+</svg>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
